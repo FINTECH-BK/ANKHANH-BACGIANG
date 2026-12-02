@@ -93,6 +93,7 @@ svg.noanim .el,svg.noanim .conc rect{transition:none!important}
 /* ---- bố cục: thanh công cụ ngay trên hình, cột phải 2 tab ---- */
 .app{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);max-width:1400px;margin:0 auto;padding-top:0}
 .left{display:flex;flex-direction:column;gap:10px;min-height:0}
+.tool select{max-width:170px}
 .tool{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
 .grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14px}
 .grp>b{font-size:14px;min-width:6.5em}.grp>b .cn{font-size:12px}
@@ -208,14 +209,14 @@ svg.noanim .el,svg.noanim .conc rect{transition:none!important}
 <main class="band app">
 <section class="left">
  <div class="tool" aria-label="Chọn dầm">
-  <div class="grp"><b>Dầm chính <span class="cn">主梁</span></b><select id="ms" aria-label="Tiết diện dầm chính"></select><span class="stp"><button type="button" data-t="mn" data-d="-1" aria-label="Giảm số thanh dầm chính mỗi tuyến">−</button><input type="number" id="mn" min="1" max="4" step="1" value="2" aria-label="số thanh dầm chính mỗi tuyến"><button type="button" data-t="mn" data-d="1" aria-label="Tăng số thanh dầm chính mỗi tuyến">+</button></span><span class="u">thanh/tuyến</span></div>
-  <div class="grp"><b>Dầm phụ <span class="cn">次梁</span></b><select id="ss" aria-label="Tiết diện dầm phụ"></select><span class="u">dài</span><span class="stp"><button type="button" data-t="nl" data-d="-1" aria-label="Giảm số thanh dầm phụ dài">−</button><input type="number" id="nl" min="10" max="120" step="1" value="40" aria-label="số thanh dầm phụ dài"><button type="button" data-t="nl" data-d="1" aria-label="Tăng số thanh dầm phụ dài">+</button></span><span class="u" id="nlv"></span><span class="u">ngắn</span><span class="stp"><button type="button" data-t="ns" data-d="-6" aria-label="Giảm số thanh dầm phụ ngắn">−</button><input type="number" id="ns" min="6" max="120" step="6" value="24" aria-label="số thanh dầm phụ ngắn"><button type="button" data-t="ns" data-d="6" aria-label="Tăng số thanh dầm phụ ngắn">+</button></span><span class="u" id="nsv"></span></div>
-  <div class="grp"><b>Ván đáy <span class="cn">底模</span></b><span class="u">dày</span><span class="stp"><button type="button" data-t="tp" data-d="-1" aria-label="Giảm chiều dày tôn">−</button><input type="number" id="tp" min="2" max="8" step="1" value="3" aria-label="chiều dày tôn (mm)"><button type="button" data-t="tp" data-d="1" aria-label="Tăng chiều dày tôn">+</button></span><span class="u">mm</span><span class="u rib">sườn 50×5 @</span><span class="stp"><button type="button" data-t="rs" data-d="-25" aria-label="Giảm bước sườn">−</button><input type="number" id="rs" min="150" max="500" step="25" value="300" aria-label="bước sườn (mm)"><button type="button" data-t="rs" data-d="25" aria-label="Tăng bước sườn">+</button></span><span class="u">mm</span><select id="pg" aria-label="Vật liệu ván đáy"><optgroup label="Thép tấm + sườn 50×5"><option value="SS400">Thép SS400 / Q235</option><option value="Q345">Thép SM490 / Q345</option></optgroup><optgroup label="Nhôm + sườn 50×5"><option value="ALU">Nhôm 6061-T6</option></optgroup><optgroup label="Gỗ (không sườn)"><option value="PLY">Ván ép phủ phim</option><option value="WOOD">Ván gỗ xẻ nhóm V–VI</option></optgroup></select></div>
-  <div class="grp"><b>Giai đoạn <span class="cn">阶段</span></b><select id="gd" aria-label="Giai đoạn"><option value="1">GĐ1 – lớp 1 dày 0,65 m</option><option value="2">GĐ2 – lớp 2 (tổng 1,59 m)</option></select>
-   <label class="sl" for="sh">lớp 1 gánh <span id="shv"></span></label><input type="range" id="sh" min="0" max="80" step="5" value="0">
-   <b>Gông</b><span class="stp"><button type="button" data-t="nb" data-d="-2" aria-label="Giảm số bu lông mỗi gông">−</button><input type="number" id="nb" min="8" max="32" step="2" value="16" aria-label="số bu lông mỗi gông"><button type="button" data-t="nb" data-d="2" aria-label="Tăng số bu lông mỗi gông">+</button></span><span class="u">bu lông M30</span>
-   <select id="dg" aria-label="Tải đầm hoặc đổ"><option value="4">Đổ bơm 4,0 kN/m²</option><option value="2">Đầm rung 2,0 kN/m²</option></select>
-   <span class="pre"><button id="p1" type="button">Mẫu PA1</button><button id="p2" type="button">Mẫu PA2</button></span></div>
+  <div class="grp"><b>Dầm chính <span class="cn">主梁</span></b><select id="ms" aria-label="Tiết diện dầm chính"></select><span class="stp"><button type="button" data-t="mn" data-d="-1" aria-label="Giảm số thanh dầm chính mỗi tuyến">−</button><input type="number" id="mn" min="1" max="4" step="1" value="2" aria-label="số thanh dầm chính mỗi tuyến"><button type="button" data-t="mn" data-d="1" aria-label="Tăng số thanh dầm chính mỗi tuyến">+</button></span><span class="u">thanh/tuyến</span>
+   <b style="margin-left:10px">Gông <span class="cn">抱箍</span></b><span class="stp"><button type="button" data-t="nb" data-d="-2" aria-label="Giảm số bu lông mỗi gông">−</button><input type="number" id="nb" min="8" max="32" step="2" value="16" aria-label="số bu lông mỗi gông"><button type="button" data-t="nb" data-d="2" aria-label="Tăng số bu lông mỗi gông">+</button></span><span class="u">bu lông M30</span>
+   </div>
+  <div class="grp"><b>Dầm phụ <span class="cn">次梁</span></b><span class="u">dài</span><select id="ss" aria-label="Tiết diện dầm phụ dài"></select><span class="stp"><button type="button" data-t="nl" data-d="-1" aria-label="Giảm số thanh dầm phụ dài">−</button><input type="number" id="nl" min="10" max="120" step="1" value="40" aria-label="số thanh dầm phụ dài"><button type="button" data-t="nl" data-d="1" aria-label="Tăng số thanh dầm phụ dài">+</button></span><span class="u" id="nlv"></span><span class="u">ngắn</span><select id="ssh" aria-label="Tiết diện dầm phụ ngắn"></select><span class="stp"><button type="button" data-t="ns" data-d="-6" aria-label="Giảm số thanh dầm phụ ngắn">−</button><input type="number" id="ns" min="6" max="120" step="6" value="24" aria-label="số thanh dầm phụ ngắn"><button type="button" data-t="ns" data-d="6" aria-label="Tăng số thanh dầm phụ ngắn">+</button></span><span class="u" id="nsv"></span></div>
+  <div class="grp"><b>Ván đáy <span class="cn">底模</span></b><span class="u">dày</span><span class="stp"><button type="button" data-t="tp" data-d="-1" aria-label="Giảm chiều dày tôn">−</button><input type="number" id="tp" min="2" max="8" step="1" value="3" aria-label="chiều dày tôn (mm)"><button type="button" data-t="tp" data-d="1" aria-label="Tăng chiều dày tôn">+</button></span><span class="u">mm</span><span class="u rib">sườn 50×5 @</span><span class="stp"><button type="button" data-t="rs" data-d="-25" aria-label="Giảm bước sườn">−</button><input type="number" id="rs" min="150" max="500" step="25" value="300" aria-label="bước sườn (mm)"><button type="button" data-t="rs" data-d="25" aria-label="Tăng bước sườn">+</button></span><span class="u">mm</span><select id="pg" aria-label="Vật liệu ván đáy"><optgroup label="Thép tấm + sườn 50×5"><option value="SS400">Thép SS400 / Q235</option><option value="Q345">Thép SM490 / Q345</option></optgroup><optgroup label="Nhôm + sườn 50×5"><option value="ALU">Nhôm 6061-T6</option></optgroup><optgroup label="Gỗ (không sườn)"><option value="PLY">Ván ép phủ phim</option><option value="WOOD">Ván gỗ xẻ nhóm V–VI</option></optgroup></select><span class="pre"><button id="p1" type="button">PA1</button><button id="p2" type="button">PA2</button><button id="p3" type="button" title="PA1 tối ưu theo góp ý: dầm ngắn I200, dầm dài thưa @500, tôn 4 mm">PA tối ưu</button></span></div>
+  <div class="grp"><b>Giai đoạn <span class="cn">阶段</span></b><select id="gd" aria-label="Giai đoạn"><option value="1">GĐ1 – 0,65 m</option><option value="2">GĐ2 – 1,59 m</option></select>
+   <select id="gm" aria-label="Mô hình tính GĐ2"><option value="c">GĐ2: lớp 1 BTCT cùng chịu</option><option value="a">GĐ2: giàn gánh hết</option></select><select id="r7" aria-label="Cường độ lớp 1 khi đổ lớp 2"><option value="1">Lớp 1 C30 @7 ngày</option><option value="0.7">Lớp 1 70% C30</option></select>
+   <select id="dg" aria-label="Tải đầm hoặc đổ"><option value="4">Đổ bơm 4,0</option><option value="2">Đầm 2,0</option></select></div>
  </div>
  <div class="sheet drawing">
   <div class="fig"><svg id="dw" viewBox="0 0 560 730" role="img" aria-label="Mặt bằng và mặt cắt hệ giáo treo"></svg><div class="badge" id="badge"></div></div>
@@ -254,7 +255,7 @@ svg.noanim .el,svg.noanim .conc rect{transition:none!important}
   <li>Tải trọng và hệ số vượt tải theo TCVN 4453:1995 (Phụ lục A): bê tông 25 kN/m³ (n = 1,2); ván khuôn 0,40 kN/m² (1,1); người 2,5 kN/m² (1,3); đầm/đổ 4,0 hoặc 2,0 kN/m² (1,3). Thép SS400/Q235: f·γc = 210 × 0,95 ≈ 200 MPa; cắt 0,58f; võng L/400.</li>
   <li>Dầm phụ dài: dầm liên tục 13 m trên 6 gối, hệ số từ phần tử hữu hạn (M = 0,070·q·L², w = 0,00474·q·L⁴/EI). Dầm phụ ngắn: dầm đơn giản nhịp 3,7 m. Dầm chính: 2 nhịp 5 m + côngxon 2 m, công thức ba mô men, bề rộng truyền tải 2,5 m/thanh.</li>
   <li>Gông: [N] = 0,9 × μ × n × P, μ = 0,30, P = 280 kN (M30 cấp 8.8, GB 50017-2017 Bảng 11.4.2-2); bỏ qua hiệu ứng ép vòng → thiên về an toàn.</li>
-  <li>GĐ2: phần tải do bê tông lớp 1 gánh là giả thiết người dùng nhập; phải được đơn vị thiết kế xác nhận trước khi áp dụng. Mô phỏng là công cụ minh họa biện pháp của nhà thầu, không thay thế hồ sơ thiết kế.</li>
+  <li>GĐ2 (liên hợp): lớp 1 dày 0,65 m + thép đáy Ø25@100 hai phương (DL-14, lớp bảo vệ 100 mm, h₀ = 512 mm, Rs = 350 MPa) đạt C30 lúc 7 ngày (Rb = 17, Rbt = 1,15 MPa; chọn 70% thì Rb × 0,7, Rbt × 0,7^⅔). Tải mới chia cho bản và giàn theo EI (bản lấy 0,35·EIg do nứt; bỏ qua độ mềm lớp dầm phụ → giàn nhận nhiều hơn thực tế). Bản tính như sàn phẳng tựa cọc theo ACI 318 §8.10 với 100% tải mới. Tự trọng lớp 1 giữ nguyên trên giàn. Kết quả phải được đơn vị thiết kế xác nhận; mô phỏng không thay thế hồ sơ thiết kế.</li>
  </ol>
 </footer>
 </main>
@@ -291,30 +292,42 @@ const GRADE=MAT;
 /* hệ số bản chữ nhật tựa 4 cạnh (Timoshenko, ν=0,3) theo tỷ số cạnh */
 const PB=[[1,.0479,.00406],[1.2,.0626,.00564],[1.4,.0753,.00705],[1.6,.0862,.0083],[1.8,.0948,.00931],[2,.1017,.01013],[3,.1189,.01223],[5,.1235,.01297],[99,.125,.01302]];
 const pl=bt=>{for(let i=1;i<PB.length;i++)if(bt<=PB[i][0]){const [x0,m0,w0]=PB[i-1],[x1,m1,w1]=PB[i],t=(bt-x0)/(x1-x0);return [m0+t*(m1-m0),w0+t*(w1-w0)]}return [.125,.01302]};
-const PRESET={PA1:{ms:'I400',mn:2,ss:'I150',nl:40,ns:24,tp:3,rs:300,pg:'SS400'},PA2:{ms:'H400',mn:2,ss:'I250',nl:40,ns:24,tp:3,rs:300,pg:'SS400'}};
+const PRESET={PA1:{ms:'I400',mn:2,ss:'I150',ssh:'I200',nl:40,ns:24,tp:3,rs:300,pg:'SS400'},PA2:{ms:'H400',mn:2,ss:'I250',ssh:'I250',nl:40,ns:24,tp:3,rs:300,pg:'SS400'},PA3:{ms:'I400',mn:2,ss:'I150',ssh:'I200',nl:23,ns:12,tp:4,rs:300,pg:'SS400'}};
 const num=(id)=>{const e=$(id),lo=+e.min,hi=+e.max,st=+e.step||1;let v=Math.round((+e.value||lo)/st)*st;v=Math.min(hi,Math.max(lo,v));return v};
-function cfg(){return{ms:$('ms').value,mn:num('mn'),ss:$('ss').value,nl:num('nl'),ns:num('ns'),gd:+$('gd').value,share:+$('sh').value/100,nb:num('nb'),dg:+$('dg').value,tp:num('tp'),rs:num('rs'),pg:$('pg').value}}
+function cfg(){return{ms:$('ms').value,mn:num('mn'),ss:$('ss').value,ssh:$('ssh').value,nl:num('nl'),ns:num('ns'),gd:+$('gd').value,gm:$('gm').value,r7:+$('r7').value,nb:num('nb'),dg:+$('dg').value,tp:num('tp'),rs:num('rs'),pg:$('pg').value}}
 function calc(c){
- const S=LIB[c.ss],M=LIB[c.ms];
- const h=c.gd==1?0.65:0.65+0.94*(1-c.share);
+ const S=LIB[c.ss],SH=LIB[c.ssh||c.ss],M=LIB[c.ms];
  const mt=MAT[c.pg],tp=c.tp,rs=c.rs/1000,Fp=mt.f;
  const gm=mt.gm||78.5;const vk=mt.st?0.10+gm*tp/1000+gm*250e-6/rs:mt.g*tp/1000+0.05;
- const tt=1.2*25*h+1.1*vk+1.3*2.5+1.3*c.dg, tv=25*h+vk+2.5;
- const sws=S.kg*9.81/1000, swm=M.kg*9.81/1000, EIs=E*S.I*1e4/1e9, EIm=E*M.I*1e4/1e9;
+ // GĐ1: giàn gánh 100% lớp 1 tươi. GĐ2: tự trọng lớp 1 đã "khóa" trên giàn; tải mới (lớp 2 + người + đầm) chia cho
+ // sàn BTCT lớp 1 và giàn theo độ cứng chống uốn (2 hệ song song, cùng nhịp 5 m giữa các tuyến cọc).
+ const dq=1.2*25*0.94+1.3*2.5+1.3*c.dg, dqv=25*0.94+2.5;
+ const k7=c.r7||1, fc=30*k7, Ec=4700*Math.sqrt(fc), EIc=Ec*0.65**3/12*0.35, EIg=c.mn*E*M.I*1e-8/5;
+ const comp=c.gd==2&&c.gm!=='a', kg=c.gd==1?0:comp?EIg/(EIc+EIg):1;
+ const h=c.gd==1?0.65:0.65+0.94*kg;
+ const tt=c.gd==1?1.2*25*0.65+1.1*vk+1.3*2.5+1.3*c.dg:1.2*25*0.65+1.1*vk+kg*dq, tv=c.gd==1?25*0.65+vk+2.5:25*0.65+vk+kg*dqv;
+ const sws=S.kg*9.81/1000, swh=SH.kg*9.81/1000, swm=M.kg*9.81/1000, EIs=E*S.I*1e4/1e9, EIh=E*SH.I*1e4/1e9, EIm=E*M.I*1e4/1e9;
  const s1=11.52/c.nl, s2=1.008/(c.ns/6);
  const one=c.mn==1, Ls=one?5.0:3.7, al=one?0.1025:0.06995, be=one?0.003857:0.004743, B=5.0/c.mn;
- const r={c,S,M,h,tt,tv,s1,s2,Ls,B,vk,tp,rs,Fp};
+ const r={c,S,SH,M,h,tt,tv,s1,s2,Ls,B,vk,tp,rs,Fp,dq,kg,comp,EIc,EIg,Ec,k7};
  // tôn
+ const sp=Math.max(s1,s2);r.sp=sp;
  r.mt=mt;
- if(mt.st){const pa=Math.min(s1,rs)*1000,pbb=Math.max(s1,rs)*1000,[cm,cw]=pl(pbb/pa);
+ if(mt.st){const pa=Math.min(sp,rs)*1000,pbb=Math.max(sp,rs)*1000,[cm,cw]=pl(pbb/pa);
  r.pa=pa;r.pb=pbb;r.psig=cm*tt/1000*pa*pa*6/tp**2;r.pw=cw*tv/1000*pa**4/(mt.E*tp**3/(12*0.91));r.pwl=pa/250;
- r.rM=tt*rs*s1*s1/8;r.rsig=r.rM*1e6/(5*50*50/6)/mt.f*F;}
- else{const l=s1*1000;r.pa=l;r.pb=0;r.pM=0.1*tt*s1*s1;r.psig=r.pM*1e6/(1000*tp*tp/6);r.pw=0.0068*tv*l**4/(mt.E*1000*tp**3/12);r.pwl=l/250;r.rsig=null}
+ r.rM=tt*rs*sp*sp/8;r.rsig=r.rM*1e6/(5*50*50/6)/mt.f*F;}
+ else{const l=sp*1000;r.pa=l;r.pb=0;r.pM=0.1*tt*sp*sp;r.psig=r.pM*1e6/(1000*tp*tp/6);r.pw=0.0068*tv*l**4/(mt.E*1000*tp**3/12);r.pwl=l/250;r.rsig=null}
  // dầm phụ dài (liên tục) và ngắn (đơn giản)
  r.lq=tt*s1+1.1*sws;r.lM=al*r.lq*Ls*Ls;r.lsig=r.lM*1000/S.W;r.lV=0.6*r.lq*Ls;r.ltau=r.lV*1000/((S.h-2*S.tf)*S.tw);r.lw=be*(tv*s1+sws)*Ls**4/EIs*1000;
- r.sq=tt*s2+1.1*sws;r.sM=r.sq*Ls*Ls/8;r.ssig=r.sM*1000/S.W;r.sV=r.sq*Ls/2;r.stau=r.sV*1000/((S.h-2*S.tf)*S.tw);r.sw=5*(tv*s2+sws)*Ls**4/(384*EIs)*1000;
+ r.sq=tt*s2+1.1*swh;r.sM=r.sq*Ls*Ls/8;r.ssig=r.sM*1000/SH.W;r.sV=r.sq*Ls/2;r.stau=r.sV*1000/((SH.h-2*SH.tf)*SH.tw);r.sw=5*(tv*s2+swh)*Ls**4/(384*EIh)*1000;
  r.slim=Ls*1000/400;
- r.sR=Math.max(r.sV,(one?1.115:0.807)*r.lq*Ls);r.sweb=(5*(S.tf+S.r)+M.b)*FY*S.tw/1000;
+ r.lR=(one?1.115:0.807)*r.lq*Ls;r.lweb=(5*(S.tf+S.r)+M.b)*FY*S.tw/1000;r.hweb=(5*(SH.tf+SH.r)+M.b)*FY*SH.tw/1000;
+ r.sR=Math.max(r.lR,r.sV);r.uweb=Math.max(r.lR/r.lweb,r.sV/r.hweb);
+ // đầu dầm ngắn "chế lại": cắt khấc cánh dưới dh để mặt trên bằng cao độ dầm dài
+ r.dh=SH.h-S.h;
+ if(r.dh>0){const hr=S.h,tf=SH.tf,tw=SH.tw,bf=SH.b,Af=bf*tf,Aw=(hr-tf)*tw,yc=(Af*tf/2+Aw*(tf+(hr-tf)/2))/(Af+Aw);
+  const It=bf*tf**3/12+Af*(yc-tf/2)**2+tw*(hr-tf)**3/12+Aw*(tf+(hr-tf)/2-yc)**2;r.cW=It/Math.max(yc,hr-yc);r.cA=(hr-tf)*tw;r.cL=Math.max(80,r.dh+50);
+  r.ctau=r.sV*1000/r.cA;r.csig=r.sV*r.cL*1000/r.cW}
  // dầm chính
  const qm=(tt+1.1*sws/s1)*B+1.1*swm,qv=(tv+sws/s1)*B+swm;
  const Ma=qm*AM*AM/2,Mb=qm*LMAIN**2/8-qm*AM*AM/4,VA=qm*LMAIN/2-(Mb-Ma)/LMAIN,VB=qm*LMAIN-VA,Ms=-Ma+VA*VA/(2*qm);
@@ -325,8 +338,12 @@ function calc(c){
  // gông
  r.cR=c.mn*Math.max(r.RB,r.RA);r.cap=0.9*0.3*c.nb*280;
  // khối lượng
- r.wS=(c.nl*13+c.ns*3.9)*S.kg/1000;r.wM=3*c.mn*15*M.kg/1000;r.wC=9*0.493*(c.nb/16);
- const g2=c.gd==1;
+ r.wS=(c.nl*13*S.kg+c.ns*3.9*SH.kg)/1000;
+ if(comp){const Rb=17*k7,Rbt=1.15*Math.pow(k7,2/3),Rs=350,As=4909,d=512,ln=5-0.886;
+  const x=Rs*As/(Rb*1000);r.Mu=Rs*As*(d-x/2)/1e6;r.Mcr=Rbt*1000*650**2/6/1e6;r.Mo=dq*5*ln*ln/8;
+  r.Mpos=0.35*0.6*r.Mo/2.5;r.Mneg=0.65*0.75*r.Mo/2.5;r.acant=2-0.443;r.Mcant=dq*r.acant**2/2;
+  r.Vp=dq*(25-Math.PI*((1000+d)/1000)**2/4);r.up=Math.PI*(1000+d);r.Fpu=Rbt*r.up*d/1000;Object.assign(r,{Rb,Rbt,Rs,As,d,ln,xr:x})}r.wM=3*c.mn*15*M.kg/1000;r.wC=9*0.493*(c.nb/16);
+ const g2=c.gd==1,cope=r.dh>0;
  r.u=[
  {g:'plate',n:`${c.pg==='ALU'?'Tấm nhôm':mt.st?'Tôn':'Ván'} ${tp} mm – uốn`,cn:'面板抗弯',u:g2?r.psig/Fp:null},
  {g:'plate',n:`${c.pg==='ALU'?'Tấm nhôm':mt.st?'Tôn':'Ván'} ${tp} mm – võng (L/250)`,cn:'面板挠度',u:g2?r.pw/r.pwl:null},
@@ -334,17 +351,25 @@ function calc(c){
  {g:'sl',n:`Dầm phụ dài ${S.k} – uốn`,cn:'长次梁抗弯',u:r.lsig/F},
  {g:'sl',n:`Dầm phụ dài ${S.k} – cắt`,cn:'长次梁抗剪',u:r.ltau/FV},
  {g:'sl',n:`Dầm phụ dài ${S.k} – võng`,cn:'长次梁挠度',u:r.lw/r.slim},
- {g:'ss',n:`Dầm phụ ngắn ${S.k} – uốn`,cn:'短次梁抗弯',u:r.ssig/F},
- {g:'ss',n:`Dầm phụ ngắn ${S.k} – võng`,cn:'短次梁挠度',u:r.sw/r.slim},
- {g:'ss',n:`Bụng dầm phụ tại gối`,cn:'次梁腹板局部承压',u:r.sR/r.sweb},
+ {g:'ss',n:`Dầm phụ ngắn ${SH.k} – uốn`,cn:'短次梁抗弯',u:r.ssig/F},
+ {g:'ss',n:`Dầm phụ ngắn ${SH.k} – võng`,cn:'短次梁挠度',u:r.sw/r.slim},
+ ...(cope?[{g:'ss',n:`Đầu dầm ${SH.k} chế khấc ${r.dh} mm – cắt`,cn:'短次梁切角端抗剪',u:r.ctau/FV},{g:'ss',n:`Đầu dầm ${SH.k} chế khấc – uốn tại khấc`,cn:'切角处抗弯',u:r.csig/F}]:[]),
+ {g:'ss',n:`Bụng dầm phụ tại gối`,cn:'次梁腹板局部承压',u:r.uweb},
  {g:'mb',n:`Dầm chính ${M.k} – uốn`,cn:'主梁抗弯',u:r.msig/F},
  {g:'mb',n:`Dầm chính ${M.k} – cắt`,cn:'主梁抗剪',u:r.mtau/FV},
  {g:'mb',n:`Dầm chính ${M.k} – võng`,cn:'主梁挠度',u:r.mw/r.mlim},
  {g:'mw',n:'Bụng dầm chính tại gông',cn:'主梁腹板局部承压',u:r.RB/r.web},
- {g:'cl',n:`Gông kẹp (${c.nb} bu lông)`,cn:'桩顶抱箍',u:r.cR/r.cap}];
+ {g:'cl',n:`Gông kẹp (${c.nb} bu lông)`,cn:'桩顶抱箍',u:r.cR/r.cap},
+ ...(comp?[{g:'rc',n:'Sàn lớp 1 – mô men dương (thép đáy Ø25@100)',cn:'第1层板正弯矩（底筋）',u:r.Mpos/r.Mu},
+ {g:'rc',n:'Sàn lớp 1 – nứt trên đầu cọc (chưa có thép trên)',cn:'第1层板桩顶负弯矩开裂',u:r.Mneg/r.Mcr},
+ {g:'rc',n:'Sàn lớp 1 – côngxon mép trụ 2 m (chưa có thép trên)',cn:'第1层板悬臂开裂',u:r.Mcant/r.Mcr},
+ {g:'rc',n:'Sàn lớp 1 – chọc thủng tại đầu cọc D1000',cn:'桩顶冲切',u:r.Vp/r.Fpu}]:[])];
  return r;
 }
 const grpMax=(r,g)=>Math.max(0,...r.u.filter(x=>x.g===g||(g==='mb'&&x.g==='mw')||(g==='sec'&&(x.g==='sl'||x.g==='ss'))).map(x=>x.u??0));
+// hệ số lớn nhất của các nhóm, xét cả GĐ1 và GĐ2 (mô hình GĐ2 đang chọn)
+const uBoth=(c,gs)=>Math.max(...[1,2].map(gd=>{const r=calc({...c,gd});return Math.max(...gs.map(g=>grpMax(r,g)))}));
+function minCount(c,field,gs,lo,step=1){for(let n=lo;n<=c[field];n+=step)if(uBoth({...c,[field]:n},gs)<=1)return n;return c[field]}
 function bestSec(c,field,g){for(const k of BYKG){const r=calc({...c,[field]:k});if(grpMax(r,g)<=1)return LIB[k]}return null}
 function bestCount(c,field,g,lo,hi,step=1){for(let n=lo;n<=hi;n+=step){const r=calc({...c,[field]:n});if(grpMax(r,g)<=1)return n}return null}
 function explain(r,x){
@@ -353,17 +378,23 @@ function explain(r,x){
  const headc=ok?`合格，利用率${P}。`:`超载${P}。`;
  let why='',tip='';
 
- if(x.n.startsWith('Sườn')){why=`Sườn thép dẹt 50×5 mm @${f1(r.rs*1000,0)} mm gác giữa 2 dầm phụ (nhịp ${f1(r.s1*1000,0)} mm), đỡ dải tôn rộng ${f1(r.rs*1000,0)} mm: M = q·b·L²/8 = ${f1(r.rM*1000,1)} N·m; W = 5×50²/6 = 2.083 mm³ → σ = ${f1(r.rsig)} MPa / 200 MPa.`}
+ if(x.n.startsWith('Sườn')){why=`Sườn thép dẹt 50×5 mm @${f1(r.rs*1000,0)} mm gác giữa 2 dầm phụ (nhịp lớn nhất ${f1(r.sp*1000,0)} mm), đỡ dải tôn rộng ${f1(r.rs*1000,0)} mm: M = q·b·L²/8 = ${f1(r.rM*1000,1)} N·m; W = 5×50²/6 = 2.083 mm³ → σ = ${f1(r.rsig)} MPa / 200 MPa.`}
  else if(x.g==='plate'&&!r.mt.st&&x.n.includes('uốn')){why=`${r.mt.n} dày ${r.tp} mm làm việc như dầm liên tục nhiều nhịp gác trên dầm phụ, nhịp = bước dầm phụ ${f1(r.pa,0)} mm (không cần sườn). M = 0,1·q·L² = ${f1(r.pM*1000,1)} N·m trên 1 m rộng; W = 1000·t²/6 → σ = ${f1(r.psig,2)} MPa so với ${r.Fp} MPa (${r.mt.src}). Gỗ yếu hơn thép khoảng 15–20 lần nên phải dày hơn nhiều.`}
  else if(x.g==='plate'&&!r.mt.st){why=`Độ võng dầm liên tục 3 nhịp w = 0,0068·q·L⁴/EI với E = ${f1(r.mt.E,0)} MPa, I = 1000·t³/12: w = ${f1(r.pw,2)} mm; giới hạn L/250 = ${f1(r.pwl,2)} mm. Mô đun đàn hồi gỗ chỉ bằng 3–5% thép, nên độ võng thường quyết định chiều dày ván. Nếu yêu cầu bề mặt lộ L/400 thì cần ván dày hơn.`}
- else if(x.g==='plate'&&x.n.includes('uốn')){why=`Tấm ${r.tp} mm (${MAT[c.pg].n}, f tính toán = ${r.Fp} MPa) là bản mỏng tựa 4 cạnh, ô ${f1(r.pa,0)} × ${f1(r.pb,0)} mm (giữa 2 dầm phụ @${f1(r.s1*1000,0)} và 2 sườn @${f1(r.rs*1000,0)}). M = α·q·a² với α = ${f1(pl(r.pb/r.pa)[0],4)}; σ = 6M/t² = ${f1(r.psig)} MPa so với ${r.Fp} MPa. Ứng suất tỷ lệ nghịch với t² và tăng theo bình phương cạnh ô; thép mác cao hơn chỉ giúp phần uốn.`}
+ else if(x.g==='plate'&&x.n.includes('uốn')){why=`Tấm ${r.tp} mm (${MAT[c.pg].n}, f tính toán = ${r.Fp} MPa) là bản mỏng tựa 4 cạnh, ô ${f1(r.pa,0)} × ${f1(r.pb,0)} mm (giữa 2 dầm phụ @${f1(r.sp*1000,0)} – lấy bước lớn hơn của dầm dài/ngắn – và 2 sườn @${f1(r.rs*1000,0)}). M = α·q·a² với α = ${f1(pl(r.pb/r.pa)[0],4)}; σ = 6M/t² = ${f1(r.psig)} MPa so với ${r.Fp} MPa. Ứng suất tỷ lệ nghịch với t² và tăng theo bình phương cạnh ô; thép mác cao hơn chỉ giúp phần uốn.`}
  else if(x.g==='plate'){why=`Độ võng ô tôn w = α_w·q·a⁴/D, với độ cứng D = E·t³/12(1−ν²) = ${f1(r.mt.E*r.tp**3/(12*0.91)/1000,0)} N·m: w = ${f1(r.pw,2)} mm, giới hạn a/250 = ${f1(r.pwl,2)} mm. Độ võng giảm theo t³ (tôn 4 mm võng chỉ bằng 42% tôn 3 mm) và tăng theo lũy thừa 4 của cạnh ô. Đổi mác thép KHÔNG làm giảm võng vì mô đun E của mọi loại thép như nhau (210.000 MPa); nhôm có E chỉ bằng 1/3 thép nên võng gấp 3 lần cùng chiều dày.`}
  else if(x.g==='sl'&&x.n.includes('uốn')){why=`Mỗi thanh dài đỡ dải rộng ${f1(r.s1*1000,0)} mm (= 11,52 m / ${c.nl} thanh): q = ${f1(r.lq,2)} kN/m. Dầm liên tục qua ${c.mn==1?3:6} gối, nhịp lớn nhất ${f1(r.Ls)} m: M = ${c.mn==1?'0,1025':'0,070'}·q·L² = ${f1(r.lM,2)} kNm; ${S.k} có W = ${f1(S.W)} cm³ → σ = ${f1(r.lsig)} MPa / 200 MPa.`}
  else if(x.g==='sl'&&x.n.includes('cắt')){why=`Lực cắt V ≈ 0,6·q·L = ${f1(r.lV,1)} kN chia cho diện tích bụng ${f1((S.h-2*S.tf)*S.tw,0)} mm² → τ = ${f1(r.ltau)} MPa / 122 MPa.`}
  else if(x.g==='sl'){why=`Độ võng dầm liên tục w = β·q·L⁴/EI = ${f1(r.lw,2)} mm; giới hạn L/400 = ${f1(r.slim,2)} mm. Độ cứng phụ thuộc mô men quán tính I = ${f1(S.I,0)} cm⁴.`}
- else if(x.g==='ss'&&x.n.includes('uốn')){why=`Thanh ngắn sát cọc không liên tục được (cọc chắn) nên là dầm đơn giản nhịp ${f1(r.Ls)} m – bất lợi nhất. Bước ${f1(r.s2*1000,0)} mm (= 1,008 m / ${c.ns/6} thanh mỗi ô): q = ${f1(r.sq,2)} kN/m; M = qL²/8 = ${f1(r.sM,2)} kNm; σ = ${f1(r.ssig)} MPa / 200 MPa.`}
+ else if(x.n.startsWith('Đầu dầm')&&x.n.includes('cắt')){why=`Dầm ngắn ${r.SH.k} cao hơn dầm dài ${r.S.k} ${r.dh} mm. Để mặt trên cùng cao độ kê cốp pha, đầu dầm được chế lại: cắt khấc cánh dưới + bụng sâu ${r.dh} mm, dài ${f1(r.cL,0)} mm, đầu dầm còn cao ${r.S.h} mm (tiết diện chữ T). Lực cắt V = ${f1(r.sV,1)} kN do phần bụng còn lại ${f1(r.cA,0)} mm² chịu → τ = ${f1(r.ctau)} MPa / 122 MPa. Góc khấc phải vê tròn R ≥ 15 mm, không cắt vuông (tránh nứt).`}
+ else if(x.n.startsWith('Đầu dầm')){why=`Tại mép khấc có mô men M = V·c = ${f1(r.sV,1)} kN × ${f1(r.cL,0)} mm = ${f1(r.sV*r.cL/1000,2)} kNm; tiết diện T còn lại W = ${f1(r.cW/1000,1)} cm³ → σ = ${f1(r.csig)} MPa / 200 MPa (AISC Design Guide – dầm cắt khấc).`}
+ else if(x.g==='rc'&&x.n.includes('dương')){why=`Sau 7 ngày lớp 1 dày 0,65 m đã là bản BTCT gối lên 9 đầu cọc (cọc ngàm vào lớp 1). Tải mới khi đổ lớp 2: q = 1,2×25×0,94 + 1,3×2,5 + 1,3×${r.c.dg} = ${f1(r.dq,2)} kN/m² (tự trọng lớp 1 đã nằm trên giàn, không tính lại). Tính như sàn phẳng tựa cột, ô 5 × 5 m, nhịp thông thủy ln = 5 − 0,886 = ${f1(r.ln,2)} m: M₀ = q·5·ln²/8 = ${f1(r.Mo,0)} kNm. Dải trên cọc nhận 60% mô men dương 0,35M₀ → ${f1(r.Mpos,1)} kNm/m. Thép đáy Ø25@100 (As = 4.909 mm²/m, DL-14), h₀ = ${r.d} mm, Rs = 350 MPa, Rb = ${f1(r.Rb,1)} MPa: x = ${f1(r.xr,0)} mm, [M] = Rs·As·(h₀ − x/2) = ${f1(r.Mu,0)} kNm/m (TCVN 5574:2018).`}
+ else if(x.g==='rc'&&x.n.includes('đầu cọc')&&x.n.includes('nứt')){why=`Trên đầu cọc mô men âm (căng thớ trên). Thép lớp trên của trụ (1a, 1b, 2a) nằm ở cao độ lớp 2 nên lúc này lớp 1 CHƯA có thép trên → chỉ bê tông chịu kéo. Dải trên cọc nhận 75% của 0,65M₀ → ${f1(r.Mneg,1)} kNm/m; mô men gây nứt Mcrc = Rbt·b·h²/6 = ${f1(r.Rbt,2)} × 1000 × 650²/6 = ${f1(r.Mcr,1)} kNm/m. Nếu vượt: bê tông nứt trên đầu cọc nhưng KHÔNG sập – mô men dồn về giữa nhịp (dầm đơn giản: M₀/5 = ${f1(r.Mo/5,0)} kNm/m < [M] = ${f1(r.Mu,0)}) và giàn bên dưới vẫn đỡ.`}
+ else if(x.g==='rc'&&x.n.includes('côngxon')){why=`Mép trụ theo phương 14 m vươn 2 m khỏi tim cọc biên (1,56 m tính từ mép cọc): M = q·a²/2 = ${f1(r.dq,1)} × ${f1(r.acant,2)}²/2 = ${f1(r.Mcant,1)} kNm/m, căng thớ trên, chưa có thép → so với Mcrc = ${f1(r.Mcr,1)} kNm/m. Nếu vượt, phần côngxon trả tải lại cho côngxon 2 m của dầm chính.`}
+ else if(x.g==='rc'){why=`Phản lực 1 cọc giữa do tải lớp 2: V = q × (25 m² − diện tích tháp chọc thủng) = ${f1(r.Vp,0)} kN. Chu vi tính toán u = π(D + h₀) = ${f1(r.up,0)} mm; [F] = Rbt·u·h₀ = ${f1(r.Rbt,2)} × ${f1(r.up,0)} × ${r.d} = ${f1(r.Fpu,0)} kN (TCVN 5574:2018 mục 8.1.6, không kể thép đai).`}
+ else if(x.g==='ss'&&x.n.includes('uốn')){why=`Thanh ngắn sát cọc không liên tục được (cọc chắn) nên là dầm đơn giản nhịp ${f1(r.Ls)} m – bất lợi nhất. Bước ${f1(r.s2*1000,0)} mm (= 1,008 m / ${c.ns/6} thanh mỗi ô): q = ${f1(r.sq,2)} kN/m; M = qL²/8 = ${f1(r.sM,2)} kNm; ${r.SH.k} có W = ${f1(r.SH.W)} cm³ → σ = ${f1(r.ssig)} MPa / 200 MPa.${r.dh>0?` Dầm ngắn dùng tiết diện lớn hơn dầm dài vì là dầm đơn giản (không liên tục qua cọc).`:''}`}
  else if(x.g==='ss'&&x.n.includes('võng')){why=`w = 5qL⁴/384EI = ${f1(r.sw,2)} mm; giới hạn L/400 = ${f1(r.slim,2)} mm. Dầm đơn giản võng gấp ≈ 2,5 lần dầm liên tục cùng tải.`}
- else if(x.g==='ss'){why=`Phản lực dầm phụ lên dầm chính R = ${f1(r.sR,1)} kN; khả năng chịu ép cục bộ bụng (5k + b_chính)·fy·tw = ${f1(r.sweb,0)} kN (TCVN 5575 / AISC J10).`}
+ else if(x.g==='ss'){why=`Phản lực dầm phụ lên dầm chính: dầm dài R = ${f1(r.lR,1)} kN / khả năng ép cục bộ bụng ${f1(r.lweb,0)} kN; dầm ngắn R = ${f1(r.sV,1)} kN / ${f1(r.hweb,0)} kN. Khả năng = (5k + b_chính)·fy·tw (TCVN 5575 / AISC J10).`}
  else if(x.g==='mb'&&x.n.includes('uốn')){why=`Mỗi thanh dầm chính đỡ dải rộng ${f1(r.B,2)} m (= 5 m / ${c.mn} thanh mỗi tuyến) gồm bê tông, ván khuôn, người, đầm và trọng lượng lớp dầm phụ: q = ${f1(r.mq,1)} kN/m. Sơ đồ 2 nhịp 5 m + côngxon 2 m: M côngxon ${f1(r.Ma,0)}, gối giữa ${f1(r.Mb,0)}, nhịp ${f1(r.Ms,0)} kNm. Lớn nhất ${f1(r.mMx,0)} kNm; ${M.k} có W = ${f1(M.W,0)} cm³ → σ = ${f1(r.msig)} MPa / 200 MPa.`}
  else if(x.g==='mb'&&x.n.includes('cắt')){why=`Lực cắt lớn nhất ${f1(r.mVx,0)} kN (cạnh gối giữa) trên diện tích bụng ${f1((M.h-2*M.tf)*M.tw,0)} mm² → τ = ${f1(r.mtau)} MPa / 122 MPa.`}
  else if(x.g==='mb'){why=`Độ võng giữa nhịp w = 5qL⁴/384EI − (Ma+Mb)L²/16EI = ${f1(r.mw,2)} mm; giới hạn L/400 = 12,5 mm. Côngxon 2 m làm giảm võng nhịp.`}
@@ -372,12 +403,18 @@ function explain(r,x){
  if(!ok||x.u>0.9){
   if(x.g==='plate'){const t=bestCount(c,'tp','plate',c.tp,MAT[c.pg].hi,MAT[c.pg].step),rr=!MAT[c.pg].st?null:(()=>{for(let v=c.rs;v>=150;v-=25){if(grpMax(calc({...c,rs:v}),'plate')<=1)return v}return null})(),n=bestCount(c,'nl','plate',c.nl,200);
    tip='Gợi ý: '+[t&&t>c.tp?`tăng ${MAT[c.pg].st?'tôn':'ván'} lên ${t} mm`:'',MAT[c.pg].st&&rr&&rr<c.rs?`giảm bước sườn xuống ${rr} mm`:'',n&&n>c.nl?`hoặc tăng thanh dầm phụ dài lên ≥ ${n}`:''].filter(Boolean).join('; ')+'.';if(tip==='Gợi ý: .')tip='Gợi ý: tăng chiều dày tôn hoặc dày sườn.'}
-  else if(x.g==='sl'||x.g==='ss'){const b=bestSec(c,'ss','sec');const n=x.g==='sl'?bestCount(c,'nl','sl',c.nl,120):bestCount(c,'ns','ss',c.ns,120,6);
-   tip=`Gợi ý: ${b?`tiết diện nhẹ nhất đạt cả dầm phụ dài và ngắn: <b>${b.k}</b> (${b.n}, ${f1(b.kg)} kg/m)`:'không tiết diện nào trong thư viện đạt với số thanh này'}${n?`; hoặc giữ ${S.k} và tăng số thanh ${x.g==='sl'?'dài':'ngắn'} lên ≥ ${n}`:''}.`}
+  else if(x.g==='sl'||x.g==='ss'){const sl=x.g==='sl',b=bestSec(c,sl?'ss':'ssh',x.g);const n=sl?bestCount(c,'nl','sl',c.nl,120):bestCount(c,'ns','ss',c.ns,120,6);
+   tip=`Gợi ý: ${b?`tiết diện dầm phụ ${sl?'dài':'ngắn'} nhẹ nhất đạt: <b>${b.k}</b> (${b.n}, ${f1(b.kg)} kg/m)`:'không tiết diện nào trong thư viện đạt với số thanh này'}${n?`; hoặc giữ ${sl?S.k:r.SH.k} và tăng số thanh ${sl?'dài':'ngắn'} lên ≥ ${n}`:''}.`}
+  else if(x.g==='rc'){tip=r.k7<1?`Gợi ý: dùng mác bê tông cao hơn cho lớp 1 để đạt C30 (30 MPa) ở 7 ngày – chọn "Lớp 1 đạt C30 lúc 7 ngày" để xem; hoặc đặt thép mũ tạm Ø16@200 dài 2,5 m trên đầu cọc trong lớp 1 (cần TVTK chấp thuận); hoặc chờ thêm ngày.`:`Gợi ý: đặt thép mũ Ø16@200 dài 2,5 m trên đầu cọc và mép côngxon trong lớp 1 để khống chế nứt (cần TVTK chấp thuận), hoặc giảm tốc độ đổ/đổ lớp 2 thành 2 đợt.`}
   else if(x.g==='mb'||x.g==='mw'){const b=bestSec(c,'ms',x.g);const n=bestCount(c,'mn',x.g,c.mn,4);
    tip=`Gợi ý: ${b?`dầm chính nhẹ nhất đạt với ${c.mn} thanh/tuyến: <b>${b.k}</b> (${b.n}, ${f1(b.kg)} kg/m)`:'không tiết diện nào đạt với số thanh này'}${n&&n>c.mn?`; hoặc tăng lên ${n} thanh/tuyến`:''}${x.g==='mw'?'; hoặc hàn sườn đứng bụng tại vị trí gông':''}.`}
   else if(x.g==='cl'){const need=Math.ceil(r.cR/(0.9*0.3*280)/2)*2;tip=`Gợi ý: cần ≥ ${need} bu lông M30 mỗi gông, hoặc dùng gông kép; thử tải hiện trường ≥ ${f1(1.2*r.cR,0)} kN.`}
  }
+ if(ok&&x.g==='sl'&&x.u<0.6&&x.u===grpMax(r,'sl')){
+  const nS=minCount(c,'nl',['sl'],10),nP=minCount(c,'nl',['sl','plate'],10),n4=minCount({...c,pg:'SS400',tp:4,rs:300},'nl',['sl','plate'],10),nW=minCount({...c,pg:'PLY',tp:18},'nl',['sl','plate'],10);
+  tip=`Dầm phụ dài mới dùng ${P} → THỪA, có thể thưa ra. Riêng dầm ${S.k} chỉ cần ${nS} thanh (@${f1(11520/nS,0)} mm). Nhưng ván đáy hiện tại (${MAT[c.pg].n} ${c.tp} mm) chỉ cho thưa tới ${nP} thanh (@${f1(11520/nP,0)} mm) vì ô tôn võng lớn. Muốn thưa hơn: tôn 4 mm sườn @300 → ${n4} thanh (@${f1(11520/n4,0)}); ván ép phủ phim 18 mm → ${nW} thanh (@${f1(11520/nW,0)}). Mỗi thanh bớt đi tiết kiệm ${f1(13*S.kg,0)} kg thép.`}
+ if(ok&&x.g==='ss'&&x.u<0.6&&x.u===grpMax(r,'ss')&&c.ns>6){const nS=minCount(c,'ns',['ss','plate'],6,6);
+  if(nS<c.ns)tip=`Dầm phụ ngắn mới dùng ${P}: có thể giảm còn ${nS} thanh (${nS/6} thanh mỗi ô sát cọc, @${f1(1008/(nS/6),0)} mm) mà dầm và ván đáy vẫn đạt; tiết kiệm ${f1((c.ns-nS)*3.9*r.SH.kg,0)} kg.`}
  return `<div class="why">${head} <span class="cn">${headc}</span><br>${why}${tip?`<br><span class="tip">${tip}</span>`:''}</div>`;
 }
 /* ---------- bản vẽ ---------- */
@@ -389,7 +426,7 @@ const OFF={1:[0.65],2:[-0.65,0.65],3:[-0.65,0.65,1.05],4:[-1.05,-0.65,0.65,1.05]
 let Z0=1.16;
 function build(c){
  if(WQ.matches){K=28;OX=72;OY=60;SX=590;SY=385;KV=60;svg.setAttribute('viewBox','0 0 1070 520')}else{K=28;OX=60;OY=70;SX=40;SY=640;KV=50;svg.setAttribute('viewBox','0 0 560 730')}
- const S=LIB[c.ss],M=LIB[c.ms],hm=M.h/1000,hs=S.h/1000;Z0=0.4+hm+hs+0.02;
+ const S=LIB[c.ss],SH=LIB[c.ssh||c.ss],M=LIB[c.ms],hm=M.h/1000,hs=S.h/1000,hh=SH.h/1000;Z0=0.4+hm+hs+0.02;
  const g=(cls,st,inner)=>`<g class="el ${cls}" data-s="${st}">${inner}</g>`;let H='';
  H+=`<text x="${OX}" y="18" font-size="13" font-weight="700" fill="currentColor">MẶT BẰNG 平面</text><text x="${SX}" y="${sy(Z0+2.0)}" font-size="13" font-weight="700" fill="currentColor">MẶT CẮT DỌC TUYẾN H2 立面（H2轴）</text>`;
  H+=g('s0',0,`<rect x="${px(-1.5)}" y="${py(13.5)}" width="${17*K}" height="${15*K}" fill="none" stroke="var(--line)" stroke-dasharray="6 5"/><rect x="${px(0)}" y="${py(12)}" width="${14*K}" height="${12*K}" fill="none" stroke="currentColor" stroke-width="1.3"/>`+piles.map(([x,y])=>`<circle cx="${px(x)}" cy="${py(y)}" r="${0.5*K}" fill="var(--pile)"/>`).join('')+[2,7,12].map(x=>`<rect x="${sx(x)-15}" y="${sy(Z0+0.04)}" width="30" height="${KV*(Z0+1.0)}" fill="var(--pile)"/>`).join('')+`<line x1="${sx(-0.5)}" x2="${sx(14.5)}" y1="${sy(-0.95)}" y2="${sy(-0.95)}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${sx(14.5)-4}" y="${sy(-0.95)+14}" text-anchor="end" font-size="11" fill="var(--mute)">đáy hố −0,90</text>`);
@@ -400,7 +437,7 @@ function build(c){
  const free=[[0,1.5],[2.5,6.5],[7.5,11.5],[12.5,14]];const fl=11;let xs=[];
  for(let i=0;i<c.nl;i++){let d=(i+0.5)*fl/c.nl;for(const [a,b] of free){if(d<=b-a){xs.push(a+d);break}d-=b-a}}
  for(const x of xs)sl+=`<line x1="${px(x)}" x2="${px(x)}" y1="${py(-0.5)}" y2="${py(12.5)}" stroke="var(--steel2)" stroke-width="1"/>`;
- const per=c.ns/6;for(const p of [2,7,12])for(let i=0;i<per;i++){const x=p-0.5+(i+0.5)/per;for(const [a,b] of [[1.65,5.35],[6.65,10.35]])ss+=`<line x1="${px(x)}" x2="${px(x)}" y1="${py(a)}" y2="${py(b)}" stroke="var(--short)" stroke-width="1.2"/>`;sec+=`<rect x="${sx(x)-2.5}" y="${sy(0.4+hm+hs)}" width="5" height="${Math.max(KV*hs,3)}" fill="var(--short)"/>`}
+ const per=c.ns/6;for(const p of [2,7,12])for(let i=0;i<per;i++){const x=p-0.5+(i+0.5)/per;for(const [a,b] of [[1.65,5.35],[6.65,10.35]])ss+=`<line x1="${px(x)}" x2="${px(x)}" y1="${py(a)}" y2="${py(b)}" stroke="var(--short)" stroke-width="1.2"/>`;sec+=`<rect x="${sx(x)-2.5}" y="${sy(0.4+hm+hs)}" width="5" height="${Math.max(KV*hh,3)}" fill="var(--short)"/>`}
  for(const x of [-0.4,...xs,14.4])sec+=`<rect x="${sx(x)-2.5}" y="${sy(0.4+hm+hs)}" width="5" height="${Math.max(KV*hs,3)}" fill="var(--steel2)"/>`;
  H+=g('s4 sl',4,`<g class="hl">${sl}</g>`)+g('s4 ss',4,`<g class="hl">${ss}${sec}</g>`);
  H+=g('s5 plate',5,`<rect class="hl" x="${px(0)}" y="${py(12)}" width="${14*K}" height="${12*K}" fill="var(--steel)" fill-opacity=".10" stroke="var(--ink)" stroke-width="1"/><rect class="hl" x="${sx(0)}" y="${sy(Z0)}" width="${14*K}" height="3" fill="currentColor"/>`);
@@ -421,18 +458,18 @@ const STEPS=[
 {t:'Rải dầm phụ lớp trên',c:'铺设上层次梁',d:'Dầm phụ dài 13 m đặt vuông góc trên dầm chính, bước ≈ 288 mm, chạy liên tục qua 6 gối. Tại vị trí cọc, thanh dài bị cọc cản nên thay bằng thanh ngắn 3,9 m bước ≈ 252 mm – đây là thanh chịu lực bất lợi nhất (dầm đơn giản nhịp 3,7 m). Kê nêm thép 30 mm để chỉnh cao độ và để hạ khi tháo.',dc:'13 m长次梁垂直搁在主梁上，间距≈288 mm，连续跨越6个支点。桩位处长梁受阻，改用3.9 m短梁、间距≈252 mm，为最不利构件（跨度3.7 m简支）。垫30 mm钢楔调标高并便于拆除时下降。',r:['TCVN 4453:1995 mục 3.3 – tính toán cốp pha đà giáo theo tải Phụ lục A / 按附录A荷载计算','TCVN 5575 – dầm chịu uốn; cánh trên được tôn giằng liên tục nên không mất ổn định tổng thể'],k:r=>`Đang chọn ${r.S.k}: ${r.c.nl} thanh dài, ${r.c.ns} thanh ngắn. Dầm phụ ngắn: σ = <span class="v">${f1(r.ssig,0)} MPa</span> (${pct(r.ssig/F)}), võng <span class="v">${f1(r.sw,2)} mm</span> / ${f1(r.slim,2)} mm (${pct(r.sw/r.slim)}). Dầm phụ dài: σ = ${f1(r.lsig,0)} MPa.`},
 {t:'Lát tôn đáy 3 mm có sườn 5 mm và nghiệm thu cốp pha',c:'铺设3 mm带5 mm肋底模并验收',d:'Tôn 3 mm có sườn thép dẹt 50×5 @ 300 mm, ô tôn ≈ 290 × 300 mm tựa 4 cạnh. Cần tính chịu uốn và độ võng. Không cần tính chọc thủng: tôn thép dẻo không bị phá hoại kiểu chọc thủng như bản bê tông; ứng suất cắt dưới lực tập trung lớn nhất (≈ 1,95 kN trên 100 × 100 mm) chỉ 1,6 MPa. Nghiệm thu cốp pha trước khi đặt cốt thép.',dc:'3 mm面板带50×5扁钢肋@300 mm，区格≈290×300 mm四边支承。须验算抗弯及挠度；无需验算冲切：延性钢板不会像混凝土板那样冲切破坏，最大集中力（≈1.95 kN作用于100×100 mm）下剪应力仅1.6 MPa。安装钢筋前验收模板。',r:['TCVN 4453:1995 mục 3.5, Bảng 1 – nghiệm thu cốp pha đà giáo / 模板验收','Lý thuyết bản mỏng (Timoshenko): bản tựa 4 cạnh M = 0,0479·q·a², w = 0,00406·q·a⁴/D','JGJ 162-2008: giới hạn võng L/400 bề mặt lộ, L/250 bề mặt che khuất'],k:r=>{const q=calc({...r.c,gd:1});return `GĐ1, ${q.mt.n} ${q.tp} mm${q.mt.st?`, sườn @${f1(q.rs*1000,0)}: ô ${f1(q.pa,0)}×${f1(q.pb,0)} mm`:`: nhịp ${f1(q.pa,0)} mm`}; σ = <span class="v">${f1(q.psig,0)} MPa</span> (${pct(q.psig/q.Fp)}); võng ${f1(q.pw,2)} mm / a/250 = ${f1(q.pwl,2)} mm (${pct(q.pw/q.pwl)}).`}},
 {t:'Đổ bê tông lớp 1 dày 0,65 m',c:'浇筑第1层0.65 m',d:'Đổ đối xứng, từ giữa ra hai bên, mỗi lớp ≤ 30 cm; không tập kết vật liệu thành đống. Quan trắc lún gông và võng dầm chính trong lúc đổ; dừng đổ ngay nếu có biến dạng bất thường. Đây là giai đoạn giàn gánh 100% bê tông tươi.',dc:'对称、由中间向两侧分层浇筑，每层≤30 cm；严禁集中堆料。浇筑中观测抱箍沉降及主梁挠度，异常立即停止。此阶段支架承担100%新浇混凝土。',r:['TCVN 4453:1995 Phụ lục A – tải trọng: bê tông 2.500 kg/m³, người 250 daN/m², đầm/đổ / 附录A荷载','TCVN 4453:1995 mục 6 – đổ và đầm bê tông'],k:r=>`Tải tính toán <span class="v">${f1(r.tt,2)} kN/m²</span> (h = ${f1(r.h,2)} m). Hệ số sử dụng lớn nhất: <span class="v">${pct(maxU(r))}</span> (${maxN(r)}).`},
-{t:'Sau 7 ngày đổ lớp 2 (tổng 1,59 m)',c:'7天后浇筑第2层（总厚1.59 m）',d:'Nếu coi giàn gánh toàn bộ 1,59 m thì PA1 không đạt. Hai cách: (A) dùng PA2 và gông 24 bu lông; (B) giữ PA1 với điều kiện bê tông lớp 1 đạt ≥ 70% cường độ và đơn vị thiết kế xác nhận lớp 1 gánh được phần tải lớp 2 – kéo thanh trượt bên dưới để xem cần gánh bao nhiêu.',dc:'若支架承担全部1.59 m，PA1不满足。两种做法：(A) 采用PA2并将抱箍增至24颗螺栓；(B) 保留PA1，但第1层混凝土强度≥70%且设计单位确认第1层可承担部分第2层荷载 – 拖动下方滑块查看所需比例。',r:['TCVN 4453:1995 – cốp pha đà giáo chỉ chịu tải khi đã được tính toán cho đúng giai đoạn đó','QCVN 18:2021/BXD mục 2.3 – không chất tải vượt tải trọng tính toán của kết cấu chống đỡ tạm'],k:r=>`GĐ2, lớp 1 gánh ${Math.round(r.c.share*100)}% tải lớp 2 → giàn gánh tương đương <span class="v">${f1(r.h,2)} m</span>. Lớn nhất: <span class="v">${pct(maxU(r))}</span> (${maxN(r)}).`},
+{t:'Sau 7 ngày đổ lớp 2 (tổng 1,59 m)',c:'7天后浇筑第2层（总厚1.59 m）',d:'Sau 7 ngày, lớp 1 dày 0,65 m cùng lưới thép đáy Ø25@100 hai phương (bản vẽ DL-14) đã thành bản BTCT gối lên 9 đầu cọc. Bê tông lớp 1 dùng mác cao hơn để đạt C30 (30 MPa) ngay ở 7 ngày. Khi đổ lớp 2, tự trọng lớp 1 đã nằm trên giàn (không tính lại), còn tải mới (lớp 2 + người + đầm) chia cho bản BTCT và giàn theo độ cứng: bản cứng gấp hàng chục lần giàn nên gánh gần hết. Kiểm tra bản: mô men dương (thép đáy), nứt trên đầu cọc và côngxon (chưa có thép trên), chọc thủng tại cọc.',dc:'7天后，0.65 m厚第1层与双向Ø25@100底筋（DL-14）已形成支承于9根桩顶的钢筋混凝土板。第1层采用提高配合比，使7天强度达到C30（30 MPa）。浇筑第2层时，第1层自重已由支架承担（不重复计算），新增荷载（第2层+人员+振捣）按刚度在钢筋混凝土板与支架之间分配：板刚度为支架的数十倍，几乎承担全部。验算板：正弯矩（底筋）、桩顶及悬臂负弯矩开裂（尚无面筋）、桩顶冲切。',r:['Bản vẽ AQMTC-DL-14 – cốt thép trụ bến: lưới đáy Ø25@100 (1c, 2b), C30 / 墩台配筋图','TCVN 5574:2018 – kết cấu BTCT: khả năng chịu uốn, mô men nứt, chọc thủng (mục 8.1.6) / 混凝土结构设计','ACI 318-19 §8.10 – phương pháp trực tiếp phân phối mô men sàn phẳng / 无梁板直接设计法','TCVN 4453:1995 – cốp pha đà giáo chỉ chịu tải đã tính cho đúng giai đoạn; QCVN 18:2021/BXD mục 2.3'],k:r=>r.comp?`Bản lớp 1 cứng gấp <span class="v">${f1(r.EIc/r.EIg,0)} lần</span> giàn → giàn chỉ nhận <span class="v">${pct(r.kg)}</span> tải lớp 2 (tương đương ${f1(r.h,2)} m bê tông, GĐ1 là 0,65 m). Bản BTCT lớn nhất <span class="v">${pct(grpMax(r,'rc'))}</span>. Toàn hệ lớn nhất: <span class="v">${pct(maxU(r))}</span> (${maxN(r)}).`:`Mô hình bảo thủ: giàn gánh toàn bộ 1,59 m. Lớn nhất: <span class="v">${pct(maxU(r))}</span> (${maxN(r)}).`},
 {t:'Tháo dỡ hệ đỡ',c:'拆除支撑体系',d:'Chỉ tháo khi bê tông trụ đạt cường độ cho phép tháo ván khuôn chịu lực và được tư vấn giám sát chấp thuận. Trình tự ngược với lắp: hạ nêm → tháo tôn → rút dầm phụ → cẩu dầm chính → tháo gông. Tháo đối xứng, không giật, không thả rơi.',dc:'混凝土达到承重模板拆除强度并经监理同意后方可拆除。顺序与安装相反：降楔→拆面板→抽次梁→吊出主梁→拆抱箍。对称拆除，严禁猛拉或抛落。',r:['TCVN 4453:1995 mục 3.6 – Tháo dỡ cốp pha đà giáo, Bảng 3: cường độ bê tông tối thiểu khi tháo cốp pha chịu lực theo nhịp / 拆模最低强度','QCVN 18:2021/BXD mục 2.3 – tháo dỡ kết cấu chống đỡ tạm theo trình tự được duyệt'],k:r=>`Tổng thép phương án đang chọn ≈ ${f1(r.wS+r.wM+r.wC,1)} t (gồm gông), luân chuyển cho trụ sau.`}];
 const N=STEPS.length;let cur=0,timer=null,sig='';
 const maxU=r=>Math.max(...r.u.map(u=>u.u??0));
 const maxN=r=>r.u.reduce((a,u)=>(u.u??0)>(a.u??0)?u:a).n;
 $('dots').innerHTML=STEPS.map((s,i)=>`<button role="tab" aria-label="Bước ${i}: ${s.t}" data-i="${i}">${i}</button>`).join('');
-for(const id of ['ms','ss'])$(id).innerHTML=['I','H'].map(t=>`<optgroup label="${t==='I'?'I (cánh hẹp, JIS HN)':'H (cánh rộng, JIS HW)'}">`+KEYS.filter(k=>k[0]===t).map(k=>`<option value="${k}" title="${LIB[k].n}">${k} · ${f1(LIB[k].kg)} kg/m</option>`).join('')+'</optgroup>').join('');
+for(const id of ['ms','ss','ssh'])$(id).innerHTML=['I','H'].map(t=>`<optgroup label="${t==='I'?'I (cánh hẹp, JIS HN)':'H (cánh rộng, JIS HW)'}">`+KEYS.filter(k=>k[0]===t).map(k=>`<option value="${k}" title="${LIB[k].n}">${k} · ${f1(LIB[k].kg)} kg/m</option>`).join('')+'</optgroup>').join('');
 function setP(p){const v=PRESET[p];for(const k in v)$(k).value=v[k]}
 setP('PA1');
 function paint(r){
  const col={};for(const u of r.u){if(u.u==null)continue;col[u.g]=Math.max(col[u.g]||0,u.u)}
- const showLoad=cur>=6&&cur<8;
+ const showLoad=cur>=6&&cur<8;$('c1')&&($('c1').style.fill=cur===7&&col.rc>1?'var(--warn)':'');
  svg.querySelectorAll('.el').forEach(e=>{const ks=['plate','sl','ss','mb','mw','cl'].filter(k=>e.classList.contains(k));if(!ks.length)return;
   const bad=showLoad&&ks.some(k=>col[k]>1);e.querySelectorAll('.hl').forEach(h=>{h.style.filter=bad?'drop-shadow(0 0 3px #c8371e)':'';
    if(h.tagName==='g')h.querySelectorAll('line,rect').forEach(l=>{l.style.stroke=bad?'var(--warn)':'';if(l.tagName==='rect')l.style.fill=bad?'var(--warn)':''});
@@ -454,11 +491,11 @@ function go(i){
 }
 function run(anim){
  const c=cfg(),r=calc(c);
- const key=[c.ms,c.mn,c.ss,c.nl,c.ns,WQ.matches].join('|');
+ const key=[c.ms,c.mn,c.ss,c.ssh,c.nl,c.ns,WQ.matches].join('|');
  if(key!==sig){sig=key;svg.classList.add('noanim');build(c);svg.querySelectorAll('.el').forEach(e=>e.classList.add('off'));vis();requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.remove('noanim')));if(anim){svg.classList.remove('noanim')}}
  vis();
  $('nlv').textContent=`@${f1(r.s1*1000,0)}`;$('nsv').textContent=`@${f1(r.s2*1000,0)}`;
- $('shv').textContent=Math.round(c.share*100)+'%';$('sh').disabled=c.gd==1;
+ $('gm').disabled=c.gd==1;$('r7').disabled=c.gd==1||c.gm==='a';
  const mu=maxU(r);$('badge').innerHTML=mu<=1?`<span style="color:var(--ok)">ĐẠT · lớn nhất ${pct(mu)}</span>`:`<span style="color:var(--warn)">QUÁ TẢI · ${pct(mu)}</span>`;
  $('wt').innerHTML=`Thép: lớp phụ <b>${f1(r.wS,2)} t</b> · lớp chính <b>${f1(r.wM,2)} t</b> · gông ${f1(r.wC,2)} t · tổng <b>${f1(r.wS+r.wM+r.wC,2)} t</b><br><span class="cn">用钢：次梁${f1(r.wS,2)} t · 主梁${f1(r.wM,2)} t · 合计${f1(r.wS+r.wM+r.wC,2)} t</span>`;
  $('bars').innerHTML=r.u.map(x=>{if(x.u==null)return `<div class="item"><div class="bar"><span>${x.n}<br><span class="cn">${x.cn}</span></span><span class="cn">GĐ2: lớp 1 đã cứng, tôn không còn chịu tải lớp 2</span><span class="pct">—</span></div></div>`;
@@ -466,9 +503,12 @@ function run(anim){
   return `<details class="item"${x.u>1?' open':''}><summary class="bar"><span>${x.n}<br><span class="cn">${x.cn}</span></span><span class="track"><i style="width:${w}%;background:${col}"></i></span><span class="pct" style="color:${x.u>1?'var(--warn)':'inherit'}">${pct(x.u)}</span></summary>${explain(r,x)}</details>`}).join('');
  const m=maxU(r),fails=r.u.filter(x=>x.u>1).length;
  $('vd').innerHTML=m<=1?`<span style="color:var(--ok)">ĐẠT – cấu kiện chịu nhiều nhất dùng ${pct(m)} (${maxN(r)})</span><div class="cn">合格</div>`:`<span style="color:var(--warn)">KHÔNG ĐẠT – ${fails} hạng mục quá tải, nặng nhất ${maxN(r)} ${pct(m)}</span><div class="cn">不合格 – 展开红色项目查看原因与建议</div>`;
- $('fx').textContent=`Chiều dày bê tông giàn gánh h = ${f1(r.h,3)} m
-q tính toán = 1,2×25h + 1,1×${f1(r.vk,2)} + 1,3×2,5 + 1,3×${c.dg} = ${f1(r.tt,2)} kN/m²;  q tiêu chuẩn (võng) = ${f1(r.tv,2)} kN/m²
-Dầm phụ ${r.S.k}: A=${f1(r.S.A,2)} cm², I=${f1(r.S.I,0)} cm⁴, W=${f1(r.S.W,1)} cm³ (tính từ kích thước JIS, có góc lượn)
+ $('fx').textContent=`${c.gd==1?'GĐ1: giàn gánh 100% lớp 1 tươi 0,65 m':r.comp?`GĐ2 liên hợp: EI bản lớp 1 = Ec·b·h³/12 × 0,35 (nứt) = ${f1(r.Ec,0)} × 0,65³/12 × 0,35 = ${f1(r.EIc,0)} MN·m²/m (Ec = 4700√${f1(30*r.k7,0)});
+  EI giàn = ${c.mn} × E·I(${r.M.k}) / 5 m = ${f1(r.EIg,1)} MN·m²/m → giàn nhận ${f1(r.EIg,1)}/(${f1(r.EIc,0)}+${f1(r.EIg,1)}) = ${pct(r.kg)} tải mới ${f1(r.dq,2)} kN/m²;
+  bản BTCT kiểm tra với 100% tải mới (an toàn cho cả hai)`:'GĐ2 bảo thủ: giàn gánh toàn bộ 1,59 m'}
+Chiều dày bê tông giàn gánh tương đương h = ${f1(r.h,3)} m
+q tính toán lên giàn = ${c.gd==1?`1,2×25×0,65 + 1,1×${f1(r.vk,2)} + 1,3×2,5 + 1,3×${c.dg}`:r.comp?`1,2×25×0,65 + 1,1×${f1(r.vk,2)} + ${pct(r.kg)}×${f1(r.dq,2)}`:`1,2×25×0,65 + 1,1×${f1(r.vk,2)} + ${f1(r.dq,2)}`} = ${f1(r.tt,2)} kN/m²;  q tiêu chuẩn (võng) = ${f1(r.tv,2)} kN/m²
+Dầm phụ dài ${r.S.k}: A=${f1(r.S.A,2)} cm², I=${f1(r.S.I,0)} cm⁴, W=${f1(r.S.W,1)} cm³; ngắn ${r.SH.k}: I=${f1(r.SH.I,0)} cm⁴, W=${f1(r.SH.W,1)} cm³ (tính từ kích thước JIS, có góc lượn)${r.dh>0?`; đầu dầm ngắn chế khấc ${r.dh} mm cho phẳng mặt trên`:r.dh<0?`; kê bản đệm ${-r.dh} mm dưới đầu dầm ngắn`:''}
 Dầm chính ${r.M.k}: A=${f1(r.M.A,2)} cm², I=${f1(r.M.I,0)} cm⁴, W=${f1(r.M.W,1)} cm³
 ${MAT[c.pg].n} ${r.tp} mm${MAT[c.pg].st?`, sườn 50×5 @${f1(r.rs*1000,0)}`:' (không sườn)'}: trọng lượng ván khuôn = ${f1(r.vk,3)} kN/m²
 Bước dầm phụ dài = 11,52 m / ${c.nl} = ${f1(r.s1*1000,0)} mm; ngắn = 1,008 m / ${c.ns/6} = ${f1(r.s2*1000,0)} mm
@@ -478,13 +518,13 @@ Gông: R = ${c.mn} × ${f1(Math.max(r.RB,r.RA),1)} = ${f1(r.cR,0)} kN; [N] = 0,9
 Giả thiết: các thanh cùng tuyến chia đều tải; thanh thứ 3, 4 đặt sát thanh chính. Thép SS400: f·γc = 200 MPa, cắt 0,58f, võng L/400.`;
  paint(r);$('sc').innerHTML=STEPS[cur].k(r);
 }
-['ms','mn','ss','nl','ns','gd','sh','nb','dg','tp','rs','pg'].forEach(id=>{$(id).addEventListener('input',()=>run(false));$(id).addEventListener('change',()=>run(false))});
+['ms','mn','ss','ssh','nl','ns','gd','gm','r7','nb','dg','tp','rs','pg'].forEach(id=>{$(id).addEventListener('input',()=>run(false));$(id).addEventListener('change',()=>run(false))});
 document.querySelectorAll('.stp button').forEach(b=>b.onclick=()=>{const e=$(b.dataset.t);e.value=Math.min(+e.max,Math.max(+e.min,(+e.value||0)+ +b.dataset.d));e.dispatchEvent(new Event('input'))});
 function matSet(reset){const m=MAT[$('pg').value],e=$('tp');e.min=m.lo;e.max=m.hi;e.step=m.step;if(reset)e.value=m.t0;document.querySelectorAll('.stp button[data-t="tp"]').forEach(b=>b.dataset.d=(b.dataset.d.startsWith('-')?'-':'')+m.step);$('rs').disabled=!m.st;document.querySelectorAll('.stp button[data-t="rs"]').forEach(b=>b.disabled=!m.st);document.querySelectorAll('.rib').forEach(x=>x.style.opacity=m.st?1:.4)}
 $('pg').addEventListener('change',()=>{matSet(true);run(false)});
 function tab(t){const a=t==='A';$('tA').setAttribute('aria-selected',a);$('tB').setAttribute('aria-selected',!a);$('pA').hidden=!a;$('pB').hidden=a}
 $('tA').onclick=()=>tab('A');$('tB').onclick=()=>tab('B');
-$('p1').onclick=()=>{setP('PA1');matSet(false);run(false)};$('p2').onclick=()=>{setP('PA2');matSet(false);run(false)};
+$('p1').onclick=()=>{setP('PA1');matSet(false);run(false)};$('p2').onclick=()=>{setP('PA2');matSet(false);run(false)};$('p3').onclick=()=>{setP('PA3');matSet(false);run(false)};
 $('prev').onclick=()=>{stop();go(cur-1)};$('next').onclick=()=>{stop();go(cur+1)};
 $('dots').onclick=e=>{const b=e.target.closest('button');if(b){stop();go(+b.dataset.i)}};
 function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Tự chạy'}
@@ -495,9 +535,9 @@ WQ.addEventListener('change',()=>run(false));
 /* ---------- hướng dẫn 5 bước ---------- */
 const TOUR=[
 {sel:'.drawing',t:'Bản vẽ đang tự lắp ráp',x:'Đây không phải ảnh tĩnh: gông, dầm chính, dầm phụ, tôn và bê tông lần lượt bay vào vị trí theo đúng trình tự thi công. Mặt bằng bên trái, mặt cắt dọc tuyến H2 bên phải.',c:'这不是静态图片：抱箍、主梁、次梁、面板和混凝土按施工顺序依次就位。左为平面，右为H2轴立面。'},
-{sel:'.tool',t:'Tự chọn dầm ngay trên hình',x:'Chọn loại dầm chính và dầm phụ (I100–I500, H100–H500), bấm − / + để đổi số thanh, đổi giai đoạn đổ bê tông và số bu lông gông. Bản vẽ và phép tính cập nhật ngay.',c:'在图上方直接选择主梁、次梁型号，用 − / + 调整根数、浇筑阶段和抱箍螺栓数，图形与计算即时更新。'},
+{sel:'.tool',t:'Tự chọn dầm ngay trên hình',x:'Chọn loại dầm chính, dầm phụ dài và dầm phụ ngắn (I100–I500, H100–H500), bấm − / + để đổi số thanh, đổi giai đoạn đổ bê tông và số bu lông gông. Bản vẽ và phép tính cập nhật ngay.',c:'在图上方直接选择主梁、次梁型号，用 − / + 调整根数、浇筑阶段和抱箍螺栓数，图形与计算即时更新。'},
 {sel:'#badge',t:'Đạt hay quá tải – nhìn một chỗ',x:'Nhãn này cho biết hệ có đạt không và cấu kiện chịu nặng nhất đang dùng bao nhiêu %. Ở bước đổ bê tông, cấu kiện quá tải chuyển màu đỏ trên bản vẽ.',c:'此标签显示是否合格及最大利用率。浇筑步骤中超载构件在图上变红。'},
-{sel:'.right',t:'Giải thích từng cấu kiện',x:'Tab "Kiểm tra tải" liệt kê 13 hạng mục với thanh %. Bấm vào một dòng để đọc: đạt bao nhiêu %, còn dư bao nhiêu, vì sao quá tải và gợi ý tiết diện hoặc số thanh cần đổi. Tab "Bước thi công" ghi căn cứ TCVN, QCVN của từng bước.',c:'"承载验算"列出13项及利用率，点击查看原因与建议；"施工步骤"列出各步依据。'},
+{sel:'.right',t:'Giải thích từng cấu kiện',x:'Tab "Kiểm tra tải" liệt kê từng hạng mục (giàn và bản BTCT lớp 1 ở GĐ2) với thanh %. Bấm vào một dòng để đọc: đạt bao nhiêu %, còn dư bao nhiêu, vì sao quá tải và gợi ý tiết diện hoặc số thanh cần đổi. Tab "Bước thi công" ghi căn cứ TCVN, QCVN của từng bước.',c:'"承载验算"列出13项及利用率，点击查看原因与建议；"施工步骤"列出各步依据。'},
 {sel:'.ctl',t:'Điều khiển trình chiếu',x:'Mô phỏng đang tự chạy. Bấm Dừng để xem kỹ, chọn số 0–8 để nhảy tới bước bất kỳ, dùng phím ← → hoặc ⛶ để trình chiếu toàn màn hình. Bấm nút "?" để xem lại phần này.',c:'模拟正在自动播放。可暂停、点击0–8跳转、用←→键或⛶全屏演示；点"?"可再次查看说明。'}];
 let ti=0,tTimer=null,tAuto=true;
 function place(){const t=TOUR[ti],el=document.querySelector(t.sel);if(!el)return;
